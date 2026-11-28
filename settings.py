@@ -18,49 +18,53 @@ PREFERENCE_MULTIPLIER = {
     "dislikes": -1.0,
 }
 
+# Asking about the chip formula wins at or above this attraction, and loses below it.
+ATTRACTION_NEEDED_FOR_FORMULA = 80
+
 # Colors (R, G, B)
 BLACK = (0, 0, 0)
 WHITE = (255, 255, 255)
-NVIDIA_GREEN = (118, 185, 0)
-DARK_GRAY = (40, 40, 40)
+# Text on the cream UI has to be dark to be readable
+UI_TEXT_COLOR = (32, 58, 74)  # the cream kit's own dark border color
+TITLE_COLOR = (64, 120, 0)  # a darker NVIDIA green, readable on cream
+MISSION_COMPLETE_COLOR = TITLE_COLOR
+MISSION_FAILED_COLOR = (170, 40, 40)
+
+# UI kit: every box and button is a picture from assets/ui/720p/<theme>/
+UI_THEME = "cream"  # only the parts the game uses are kept on disk
+UI_IMAGE_PATH_TEMPLATE = "assets/ui/720p/{theme}/el_ui_{part}.png"
+UI_CORNER_SIZE = 24  # pixels at each corner of a UI picture that are never stretched
+
+# Top bar: attraction meter (top-left) and race label (top-right)
+TOP_BAR_MARGIN = 16
+TOP_BAR_HEIGHT = 48  # the nameplate picture's real height
+ATTRACTION_PANEL_WIDTH = 440
 
 # Action buttons (stacked on the right side of the screen)
 BUTTON_WIDTH = 460
-BUTTON_HEIGHT = 50
-BUTTON_SPACING = 10
-BUTTONS_LEFT = SCREEN_WIDTH - BUTTON_WIDTH - 20
-BUTTONS_TOP = 120
+BUTTON_HEIGHT = 56
+BUTTON_SPACING = 8
+BUTTONS_LEFT = SCREEN_WIDTH - BUTTON_WIDTH - TOP_BAR_MARGIN
+BUTTONS_TOP = 84
 BUTTON_FONT_SIZE = 24
-BUTTON_COLOR = DARK_GRAY
-BUTTON_BORDER_COLOR = NVIDIA_GREEN
-BUTTON_TEXT_COLOR = WHITE
+BUTTON_TEXT_COLOR = UI_TEXT_COLOR
+BUTTON_PRESS_ANIMATION_MILLISECONDS = 200  # how long a clicked button shows its "pressed" picture
 
-# Attraction bar (top-left corner)
-ATTRACTION_BAR_LEFT = 20
-ATTRACTION_BAR_TOP = 20
-ATTRACTION_BAR_WIDTH = 400
-ATTRACTION_BAR_HEIGHT = 30
-ATTRACTION_BAR_FILL_COLOR = NVIDIA_GREEN
-ATTRACTION_BAR_EMPTY_COLOR = DARK_GRAY
-
-# Dialogue box (bottom of the screen)
-DIALOGUE_BOX_HEIGHT = 140
-DIALOGUE_BOX_MARGIN = 20
+# Dialogue box (bottom of the screen; drawn at the dialogue_wide picture's real size, 1216x168)
+DIALOGUE_BOX_BOTTOM_MARGIN = 16
+DIALOGUE_TEXT_PADDING = 48  # gap between wrapped dialogue text and the box edge
 DIALOGUE_FONT_SIZE = 30
-DIALOGUE_BOX_COLOR = BLACK
-DIALOGUE_TEXT_COLOR = WHITE
+DIALOGUE_TEXT_COLOR = UI_TEXT_COLOR
+
+# Game over banner (takes the place of the action buttons)
+GAME_OVER_BANNER_HEIGHT = 170
+GAME_OVER_FONT_SIZE = 56
 
 # Jensen (stands bottom-aligned, left of the action buttons)
 # {expression} comes from dialogue.py, {lighting} from locations.py.
 JENSEN_IMAGE_PATH_TEMPLATE = "assets/jensen/el_char_coastal_resident_casual_phone_{expression}_{lighting}.png"
 JENSEN_SCALE = 2  # pixel art: a whole number keeps the pixels sharp
 JENSEN_CENTER_X = 400
-
-# Rounded corners and button press animation
-DIALOGUE_BOX_CORNER_RADIUS = 30
-BUTTON_PRESSED_COLOR = NVIDIA_GREEN
-BUTTON_PRESS_SHRINK = 8  # pixels the button shrinks by at the start of the press
-BUTTON_PRESS_ANIMATION_MILLISECONDS = 200
 
 # Background music
 # Tried in order; the first file that loads is played.
@@ -84,28 +88,12 @@ MENU_BUTTON_WIDTH = 320
 MENU_BUTTON_HEIGHT = 60
 MENU_BUTTON_SPACING = 20
 MENU_BUTTONS_TOP = 340
-# The main menu and settings screen show one of these, switching to a different random one every few seconds.
-MENU_BACKGROUND_PATHS = [
-    "assets/backgrounds/menu_bg_1.png",
-    "assets/backgrounds/menu_bg_2.png",
-]
-MENU_BACKGROUND_SECONDS = 8
-# See-through dark box behind the menu title and buttons, so they stay readable on the backgrounds
-MENU_PANEL_RECTANGLE = pygame.Rect(400, 70, 480, 530)
-MENU_PANEL_COLOR = (0, 0, 0, 160)  # last number is opacity: 0 invisible, 255 solid
+MENU_BACKGROUND_PATH = "assets/backgrounds/menu_bg_2.png"  # used by the main menu and settings screen
+MENU_PANEL_RECTANGLE = pygame.Rect(400, 70, 480, 530)  # the menu_panel picture behind the title and buttons
 
-# Asking about the chip formula wins at or above this attraction, and loses below it.
-ATTRACTION_NEEDED_FOR_FORMULA = 80
-DIALOGUE_TEXT_PADDING = 40  # gap between wrapped dialogue text and the box edge
-
-# Game over banner
-GAME_OVER_FONT_SIZE = 56
-MISSION_FAILED_COLOR = (230, 70, 70)
-
-# Jensen on the main menu, with the arrow and note pointing at him
+# Jensen on the main menu, with a note and a "back" arrow icon pointing at him
 MENU_JENSEN_CENTER_X = 230
 MENU_JENSEN_EXPRESSION = "smile"
 MENU_JENSEN_NOTE = "We can't draw, please pretend this is Jensen Huang"
-MENU_JENSEN_NOTE_CENTER = (890, 665)
-MENU_JENSEN_ARROW_TIP = (335, 585)
-MENU_ARROW_COLOR = (255, 215, 0)
+MENU_JENSEN_NOTE_CENTER = (800, 665)
+MENU_POINTER_ICON_SCALE = 2  # the arrow icon is small, so it's drawn twice as big

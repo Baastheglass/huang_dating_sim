@@ -6,13 +6,9 @@
 #                          |  v
 #                       "settings"
 
-import random
-
 import pygame
 
 from settings import (
-    MENU_BACKGROUND_PATHS,
-    MENU_BACKGROUND_SECONDS,
     SCREEN_WIDTH,
     SCREEN_HEIGHT,
     FRAMES_PER_SECOND,
@@ -48,12 +44,6 @@ def handle_action_click(action_key, game_state):
         game_state.perform_action(action_key)
 
 
-def pick_new_menu_background(current_background_path):
-    """A random menu background that is different from the current one (when there is more than one)."""
-    other_backgrounds = [path for path in MENU_BACKGROUND_PATHS if path != current_background_path]
-    return random.choice(other_backgrounds or MENU_BACKGROUND_PATHS)
-
-
 def start_background_music():
     """Play the first music file that loads. If none work (bad file, no sound device), play nothing."""
     for music_path in BACKGROUND_MUSIC_PATHS:
@@ -80,8 +70,6 @@ def run_game():
     splash_start_time = pygame.time.get_ticks()
     game_state = None  # created when the player presses Play Game
     clickable_buttons = []
-    menu_background_path = random.choice(MENU_BACKGROUND_PATHS)
-    menu_background_shown_since = pygame.time.get_ticks()
 
     is_running = True
     while is_running:
@@ -134,14 +122,10 @@ def run_game():
             clickable_buttons = []
             if milliseconds_since_start >= STUDIO_SPLASH_MILLISECONDS:
                 current_screen = "main_menu"
-        elif current_screen in ("main_menu", "settings"):
-            if pygame.time.get_ticks() - menu_background_shown_since >= MENU_BACKGROUND_SECONDS * 1000:
-                menu_background_path = pick_new_menu_background(menu_background_path)
-                menu_background_shown_since = pygame.time.get_ticks()
-            if current_screen == "main_menu":
-                clickable_buttons = draw_main_menu(screen, menu_background_path)
-            else:
-                clickable_buttons = draw_settings_menu(screen, menu_background_path, is_music_on)
+        elif current_screen == "main_menu":
+            clickable_buttons = draw_main_menu(screen)
+        elif current_screen == "settings":
+            clickable_buttons = draw_settings_menu(screen, is_music_on)
         elif current_screen == "playing":
             clickable_buttons = draw_everything(screen, game_state)
 
