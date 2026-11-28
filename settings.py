@@ -1,5 +1,7 @@
 # All tunable numbers live here.
 
+import pygame
+
 SCREEN_WIDTH = 1280
 SCREEN_HEIGHT = 720
 FRAMES_PER_SECOND = 60
@@ -21,7 +23,6 @@ BLACK = (0, 0, 0)
 WHITE = (255, 255, 255)
 NVIDIA_GREEN = (118, 185, 0)
 DARK_GRAY = (40, 40, 40)
-PLACEHOLDER_BACKGROUND_COLOR = (60, 60, 90)
 
 # Action buttons (stacked on the right side of the screen)
 BUTTON_WIDTH = 460
@@ -50,8 +51,9 @@ DIALOGUE_BOX_COLOR = BLACK
 DIALOGUE_TEXT_COLOR = WHITE
 
 # Jensen (stands bottom-aligned, left of the action buttons)
-JENSEN_IMAGE_PATH = "assets/jensen/OLD_MAN_GREEN_SURPRISED.png"
-JENSEN_HEIGHT = 620
+# {expression} comes from dialogue.py, {lighting} from locations.py.
+JENSEN_IMAGE_PATH_TEMPLATE = "assets/jensen/el_char_coastal_resident_casual_phone_{expression}_{lighting}.png"
+JENSEN_SCALE = 2  # pixel art: a whole number keeps the pixels sharp
 JENSEN_CENTER_X = 400
 
 # Rounded corners and button press animation
@@ -82,6 +84,15 @@ MENU_BUTTON_WIDTH = 320
 MENU_BUTTON_HEIGHT = 60
 MENU_BUTTON_SPACING = 20
 MENU_BUTTONS_TOP = 340
+# The main menu and settings screen show one of these, switching to a different random one every few seconds.
+MENU_BACKGROUND_PATHS = [
+    "assets/backgrounds/menu_bg_1.png",
+    "assets/backgrounds/menu_bg_2.png",
+]
+MENU_BACKGROUND_SECONDS = 8
+# See-through dark box behind the menu title and buttons, so they stay readable on the backgrounds
+MENU_PANEL_RECTANGLE = pygame.Rect(400, 70, 480, 530)
+MENU_PANEL_COLOR = (0, 0, 0, 160)  # last number is opacity: 0 invisible, 255 solid
 
 # Asking about the chip formula wins at or above this attraction, and loses below it.
 ATTRACTION_NEEDED_FOR_FORMULA = 80
@@ -93,7 +104,8 @@ MISSION_FAILED_COLOR = (230, 70, 70)
 
 # Jensen on the main menu, with the arrow and note pointing at him
 MENU_JENSEN_CENTER_X = 230
+MENU_JENSEN_EXPRESSION = "smile"
 MENU_JENSEN_NOTE = "We can't draw, please pretend this is Jensen Huang"
 MENU_JENSEN_NOTE_CENTER = (890, 665)
-MENU_JENSEN_ARROW_TIP = (410, 600)
+MENU_JENSEN_ARROW_TIP = (335, 585)
 MENU_ARROW_COLOR = (255, 215, 0)

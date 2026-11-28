@@ -2,8 +2,12 @@
 
 import pygame
 
-from drawing import draw_button, get_font, get_jensen_image
+from drawing import draw_button, get_font, get_jensen_image, load_image
 from settings import (
+    MENU_PANEL_COLOR,
+    MENU_PANEL_RECTANGLE,
+    DIALOGUE_BOX_CORNER_RADIUS,
+    MENU_JENSEN_EXPRESSION,
     MENU_JENSEN_CENTER_X,
     MENU_JENSEN_NOTE,
     MENU_JENSEN_NOTE_CENTER,
@@ -14,7 +18,6 @@ from settings import (
     BLACK,
     WHITE,
     NVIDIA_GREEN,
-    PLACEHOLDER_BACKGROUND_COLOR,
     STUDIO_NAME,
     STUDIO_SPLASH_MILLISECONDS,
     STUDIO_NAME_FONT_SIZE,
@@ -65,6 +68,13 @@ def draw_title(screen, title, subtitle):
     screen.blit(subtitle_text, subtitle_text.get_rect(center=(SCREEN_WIDTH // 2, 240)))
 
 
+def draw_dim_panel(screen, panel_rectangle):
+    """A see-through dark box that makes text readable on top of busy backgrounds."""
+    panel = pygame.Surface(panel_rectangle.size, pygame.SRCALPHA)
+    pygame.draw.rect(panel, MENU_PANEL_COLOR, panel.get_rect(), border_radius=DIALOGUE_BOX_CORNER_RADIUS)
+    screen.blit(panel, panel_rectangle)
+
+
 def draw_arrow(screen, start, tip, color):
     """A thick line from start to tip, with a triangle arrowhead at the tip."""
     pygame.draw.line(screen, color, start, tip, 6)
@@ -75,18 +85,20 @@ def draw_arrow(screen, start, tip, color):
 
 
 def draw_jensen_with_note(screen):
-    jensen_image = get_jensen_image()
+    jensen_image = get_jensen_image(MENU_JENSEN_EXPRESSION, "day")
     screen.blit(jensen_image, jensen_image.get_rect(midbottom=(MENU_JENSEN_CENTER_X, SCREEN_HEIGHT)))
 
     note = get_font(SUBTITLE_FONT_SIZE).render(MENU_JENSEN_NOTE, True, MENU_ARROW_COLOR)
     note_rectangle = note.get_rect(center=MENU_JENSEN_NOTE_CENTER)
+    draw_dim_panel(screen, note_rectangle.inflate(30, 20))
     screen.blit(note, note_rectangle)
-    draw_arrow(screen, (note_rectangle.left - 10, note_rectangle.centery), MENU_JENSEN_ARROW_TIP, MENU_ARROW_COLOR)
+    draw_arrow(screen, (note_rectangle.left - 25, note_rectangle.centery), MENU_JENSEN_ARROW_TIP, MENU_ARROW_COLOR)
 
 
-def draw_main_menu(screen):
-    screen.fill(PLACEHOLDER_BACKGROUND_COLOR)
+def draw_main_menu(screen, background_path):
+    screen.blit(load_image(background_path), (0, 0))
     draw_jensen_with_note(screen)
+    draw_dim_panel(screen, MENU_PANEL_RECTANGLE)
     draw_title(screen, GAME_TITLE, GAME_SUBTITLE)
     return draw_menu_buttons(screen, [
         ("Play Game", "play_game"),
@@ -95,8 +107,9 @@ def draw_main_menu(screen):
     ])
 
 
-def draw_settings_menu(screen, is_music_on):
-    screen.fill(PLACEHOLDER_BACKGROUND_COLOR)
+def draw_settings_menu(screen, background_path, is_music_on):
+    screen.blit(load_image(background_path), (0, 0))
+    draw_dim_panel(screen, MENU_PANEL_RECTANGLE)
     draw_title(screen, "Settings", "")
     music_label = "Music: On" if is_music_on else "Music: Off"
     return draw_menu_buttons(screen, [

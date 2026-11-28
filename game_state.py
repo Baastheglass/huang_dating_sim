@@ -9,8 +9,9 @@ from settings import (
     SHIFT_PENALTY,
     ATTRACTION_NEEDED_FOR_FORMULA,
 )
-from dialogue import OPENING_LINE, REACTION_LINES, SHIFT_LINES, WIN_LINES, LOSE_LINES
+from dialogue import OPENING_LINE, TRAVEL_LINE, REACTION_LINES, SHIFT_LINES, WIN_LINES, LOSE_LINES
 from races import RACES
+from locations import LOCATIONS
 from actions import ACTIONS
 
 
@@ -31,7 +32,8 @@ class GameState:
         self.attraction = STARTING_ATTRACTION
         self.current_race_index = 0
         self.current_location_index = 0
-        self.jensen_line = OPENING_LINE
+        self.jensen_line = OPENING_LINE["line"]
+        self.jensen_expression = OPENING_LINE["expression"]  # which Jensen picture to show
         # race name -> "loves" / "neutral" / "dislikes"
         self.jensen_preference_for_race = pick_jensen_preferences()
         self.is_game_over = False
@@ -43,7 +45,7 @@ class GameState:
     def shift_race(self):
         self.current_race_index = (self.current_race_index + 1) % len(RACES)
         self.attraction = max(0, self.attraction - SHIFT_PENALTY)
-        self.jensen_line = random.choice(SHIFT_LINES)
+        self.jensen_says(random.choice(SHIFT_LINES))
 
     def perform_action(self, action_key):
         if action_key == "ask_formula":
@@ -57,17 +59,24 @@ class GameState:
         new_attraction = round(self.attraction + attraction_change)
         self.attraction = max(0, min(MAX_ATTRACTION, new_attraction))
 
-        self.jensen_line = REACTION_LINES[action_key][reaction_level]
+        self.jensen_says(REACTION_LINES[action_key][reaction_level])
 
     def travel_to_next_location(self):
-        # Phase 5: move to the next location.
-        pass
+        self.current_location_index = (self.current_location_index + 1) % len(LOCATIONS)
+        new_location_name = LOCATIONS[self.current_location_index]["name"]
+        self.jensen_line = TRAVEL_LINE["line"].format(location_name=new_location_name)
+        self.jensen_expression = TRAVEL_LINE["expression"]
 
     def ask_for_chip_formula(self):
         """Ends the game. Jensen hands it over only if he's attracted enough."""
         self.is_game_over = True
         self.did_win = self.attraction >= ATTRACTION_NEEDED_FOR_FORMULA
         if self.did_win:
-            self.jensen_line = random.choice(WIN_LINES)
+            self.jensen_says(random.choice(WIN_LINES))
         else:
-            self.jensen_line = random.choice(LOSE_LINES)
+            self.jensen_says(random.choice(LOSE_LINES))
+
+    def jensen_says(self, spoken):
+        """spoken is one entry from dialogue.py: {"line": ..., "expression": ...}"""
+        self.jensen_line = spoken["line"]
+        self.jensen_expression = spoken["expression"]

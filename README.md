@@ -27,6 +27,7 @@ Requires Python 3.
 |---|---|
 | **Shift** | Change your race (costs attraction) |
 | **Mouse click** | Pick an action |
+| **Escape** | Back to the main menu (from the game or Settings) |
 | **Close window** | Quit |
 
 ## Project layout

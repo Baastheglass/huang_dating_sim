@@ -1,103 +1,124 @@
-# Every line Jensen says. Data only, no logic.
+# Every line Jensen says, and the face he makes while saying it. Data only, no logic.
 # Source: assets/dialogue/Dialogues.pdf, sections B, F and 6.
+#
+# "expression" picks the Jensen picture. It must be one of:
+#   neutral, smile, laughing, surprised, embarrassed, worried, sad, annoyed
 
-OPENING_LINE = "Hey there! Wanna go throw fistfuls of yogurt at pigeons?"
+OPENING_LINE = {"line": "Hey there! Wanna go throw fistfuls of yogurt at pigeons?", "expression": "smile"}
+
+# Shown when you travel. {location_name} is filled in with where you're going.
+TRAVEL_LINE = {"line": "*You and Jensen head over to {location_name}*", "expression": "neutral"}
 
 # REACTION_LINES[action_key][reaction_level]
 # reaction_level is one of: "loves", "neutral", "dislikes"
 REACTION_LINES = {
     "compliment_jacket": {
-        "loves": "*blushes cutely* It's legendary right?",
-        "neutral": "*nods* Thank you. I like to keep my style modern.",
-        "dislikes": "If you're trying to suck up to me for details on our next NVIDIA chip, it's not working.",
+        "loves": {"line": "*blushes cutely* It's legendary right?", "expression": "embarrassed"},
+        "neutral": {"line": "*nods* Thank you. I like to keep my style modern.", "expression": "smile"},
+        "dislikes": {"line": "If you're trying to suck up to me for details on our next NVIDIA chip, it's not working.",
+                     "expression": "annoyed"},
     },
     "talk_cuda": {
-        "loves": "*lights up* CUDA is our crowning achievement, the very heart of what makes NVIDIA "
-                 "indispensable to the world *goes on a rant for the next 20 mins*",
-        "neutral": "*friendly* It's a good industry standard.",
-        "dislikes": "*he smirks* Oh, what's the one feature you think is missing from our current "
-                    "development kit?... No idea? Thought so.",
+        "loves": {"line": "*lights up* CUDA is our crowning achievement, the very heart of what makes NVIDIA "
+                          "indispensable to the world *goes on a rant for the next 20 mins*",
+                  "expression": "laughing"},
+        "neutral": {"line": "*friendly* It's a good industry standard.", "expression": "smile"},
+        "dislikes": {"line": "*he smirks* Oh, what's the one feature you think is missing from our current "
+                             "development kit?... No idea? Thought so.",
+                     "expression": "annoyed"},
     },
     "defecate": {
-        "loves": "I'll forgive you just this once.",
-        "neutral": "*Seethes furiously*",
-        "dislikes": "He throws it back.",
+        "loves": {"line": "I'll forgive you just this once.", "expression": "sad"},
+        "neutral": {"line": "*Seethes furiously*", "expression": "annoyed"},
+        "dislikes": {"line": "He throws it back.", "expression": "annoyed"},
     },
     "talk_physical_ai": {
-        "loves": "*enthusiastic* What do you want to talk about?",
-        "neutral": "*polite* I think robotics is an interesting direction for us to explore.",
-        "dislikes": "You seem to be all for the hype and not the vision.",
+        "loves": {"line": "*enthusiastic* What do you want to talk about?", "expression": "laughing"},
+        "neutral": {"line": "*polite* I think robotics is an interesting direction for us to explore.",
+                    "expression": "neutral"},
+        "dislikes": {"line": "You seem to be all for the hype and not the vision.", "expression": "annoyed"},
     },
     "talk_ai_healthcare": {
-        "loves": "*BEAMING* Oh dear, I am so glad you asked.",
-        "neutral": "*fakes a smile* Yea, that is one take on it.",
-        "dislikes": "*looks mortified* I wish you to be the first patient of our most disgraceful model.",
+        "loves": {"line": "*BEAMING* Oh dear, I am so glad you asked.", "expression": "laughing"},
+        "neutral": {"line": "*fakes a smile* Yea, that is one take on it.", "expression": "smile"},
+        "dislikes": {"line": "*looks mortified* I wish you to be the first patient of our most disgraceful model.",
+                     "expression": "surprised"},
     },
     "tell_knock_knock_joke": {
-        "loves": "*playful* Who's there?",
-        "neutral": "*polite smile* I think we should continue this conversation some other time.",
-        "dislikes": "How old did you say you were again?",
+        "loves": {"line": "*playful* Who's there?", "expression": "smile"},
+        "neutral": {"line": "*polite smile* I think we should continue this conversation some other time.",
+                    "expression": "neutral"},
+        "dislikes": {"line": "How old did you say you were again?", "expression": "annoyed"},
     },
     "insult_shoes": {
-        "loves": "*laughs and fires back*",
-        "neutral": "*mild surprise*",
-        "dislikes": "*his eyes narrow and his lips purse*",
+        "loves": {"line": "*laughs and fires back*", "expression": "laughing"},
+        "neutral": {"line": "*mild surprise*", "expression": "surprised"},
+        "dislikes": {"line": "*his eyes narrow and his lips purse*", "expression": "annoyed"},
     },
     "ask_to_smell_feet": {
-        "loves": "*bursts out in fits of laughter* Everyone has their quirks.",
-        "neutral": "*half laugh* Wow, you really just asked me that. Back to what I was saying...",
-        "dislikes": "No, are you crazy?!",
+        "loves": {"line": "*bursts out in fits of laughter* Everyone has their quirks.", "expression": "laughing"},
+        "neutral": {"line": "*half laugh* Wow, you really just asked me that. Back to what I was saying...",
+                    "expression": "embarrassed"},
+        "dislikes": {"line": "No, are you crazy?!", "expression": "surprised"},
     },
     "talk_accelerated_computing": {
-        "loves": "*thrilled* That's where our architecture thrives: smashing billions of calculations at once!",
-        "neutral": "*gives a crisp rehearsed explanation on the topic*",
-        "dislikes": "*he points out your mistake bluntly* That mistake is a death sentence in an engineering meeting.",
+        "loves": {"line": "*thrilled* That's where our architecture thrives: smashing billions of calculations at once!",
+                  "expression": "laughing"},
+        "neutral": {"line": "*gives a crisp rehearsed explanation on the topic*", "expression": "neutral"},
+        "dislikes": {"line": "*he points out your mistake bluntly* That mistake is a death sentence in an "
+                             "engineering meeting.",
+                     "expression": "annoyed"},
     },
     "talk_about_wife": {
-        "loves": "She's doing great, thank you for asking.",
-        "neutral": "Personal matters are best kept private.",
-        "dislikes": "Keep my wife's name out of your mouth!",
+        "loves": {"line": "She's doing great, thank you for asking.", "expression": "smile"},
+        "neutral": {"line": "Personal matters are best kept private.", "expression": "neutral"},
+        "dislikes": {"line": "Keep my wife's name out of your mouth!", "expression": "annoyed"},
     },
     "challenge_hot_pepper": {
-        "loves": "*laughs heartily* Resilience makes a person stronger. This hot pepper is not going to "
-                 "stand in my path for greatness.",
-        "neutral": "I prefer to take impossibly hard challenges.",
-        "dislikes": "I see no reason for this childish challenge.",
+        "loves": {"line": "*laughs heartily* Resilience makes a person stronger. This hot pepper is not going to "
+                          "stand in my path for greatness.",
+                  "expression": "laughing"},
+        "neutral": {"line": "I prefer to take impossibly hard challenges.", "expression": "smile"},
+        "dislikes": {"line": "I see no reason for this childish challenge.", "expression": "annoyed"},
     },
     "rave_about_being_fan": {
-        "loves": "As you should be.",
-        "neutral": "Thank you *politely smiles*",
-        "dislikes": "You're a real suck-up.",
+        "loves": {"line": "As you should be.", "expression": "smile"},
+        "neutral": {"line": "Thank you *politely smiles*", "expression": "smile"},
+        "dislikes": {"line": "You're a real suck-up.", "expression": "annoyed"},
     },
     "make_finger_gun": {
-        "loves": "*Makes one right back at you*",
-        "neutral": "*looks visibly confused*",
-        "dislikes": "Are you threatening me?",
+        "loves": {"line": "*Makes one right back at you*", "expression": "laughing"},
+        "neutral": {"line": "*looks visibly confused*", "expression": "surprised"},
+        "dislikes": {"line": "Are you threatening me?", "expression": "worried"},
     },
 }
 
 SHIFT_LINES = [
-    "You look a bit... different. Feeling under the weather?",
-    "*Stares blankly*",
-    "Can I get credentials to use your face?",
-    "I could've sworn you were wearing something else just a moment ago... "
-    "Anyways, where did you say your hometown was?",
-    "Are you a reptile? You will make a fortune in politics.",
-    "Did you change your hair?",
+    {"line": "You look a bit... different. Feeling under the weather?", "expression": "worried"},
+    {"line": "*Stares blankly*", "expression": "neutral"},
+    {"line": "Can I get credentials to use your face?", "expression": "surprised"},
+    {"line": "I could've sworn you were wearing something else just a moment ago... "
+             "Anyways, where did you say your hometown was?",
+     "expression": "neutral"},
+    {"line": "Are you a reptile? You will make a fortune in politics.", "expression": "laughing"},
+    {"line": "Did you change your hair?", "expression": "surprised"},
 ]
 
 # Said when you ask about the chip formula. One is picked at random.
 WIN_LINES = [
-    "Greatness comes from character and you, my friend, have the character and the foresight. "
-    "You have a bright future. Take this.",
-    "Oh, yeah, could you hold onto this for me?",
-    "Here, take the chip. You deserve it, my child.",
-    "You're the only person I trust with this revolutionary breakthrough. "
-    "Take it and make sure they don't steal it.",
+    {"line": "Greatness comes from character and you, my friend, have the character and the foresight. "
+             "You have a bright future. Take this.",
+     "expression": "smile"},
+    {"line": "Oh, yeah, could you hold onto this for me?", "expression": "neutral"},
+    {"line": "Here, take the chip. You deserve it, my child.", "expression": "smile"},
+    {"line": "You're the only person I trust with this revolutionary breakthrough. "
+             "Take it and make sure they don't steal it.",
+     "expression": "worried"},
 ]
 
 LOSE_LINES = [
-    "*Waves security over cutely*",
-    "I think it's time for you to leave. Security, please escort this person out.",
-    "My will to survive exceeds everyone else's to kill me. No, I will not hand the chip over.",
+    {"line": "*Waves security over cutely*", "expression": "smile"},
+    {"line": "I think it's time for you to leave. Security, please escort this person out.", "expression": "annoyed"},
+    {"line": "My will to survive exceeds everyone else's to kill me. No, I will not hand the chip over.",
+     "expression": "annoyed"},
 ]

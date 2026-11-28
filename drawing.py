@@ -11,9 +11,8 @@ from settings import (
     DARK_GRAY,
     SCREEN_WIDTH,
     SCREEN_HEIGHT,
-    PLACEHOLDER_BACKGROUND_COLOR,
-    JENSEN_IMAGE_PATH,
-    JENSEN_HEIGHT,
+    JENSEN_IMAGE_PATH_TEMPLATE,
+    JENSEN_SCALE,
     JENSEN_CENTER_X,
     BUTTONS_LEFT,
     BUTTONS_TOP,
@@ -48,20 +47,26 @@ from settings import (
 )
 
 
+@functools.cache  # load each picture from disk once, not every frame
+def load_image(image_path):
+    return pygame.image.load(image_path).convert_alpha()
+
+
 def draw_background(screen, game_state):
-    # Phase 7: draw the current location's background image.
-    screen.fill(PLACEHOLDER_BACKGROUND_COLOR)
+    current_location = LOCATIONS[game_state.current_location_index]
+    screen.blit(load_image(current_location["background"]), (0, 0))
 
 
-@functools.cache  # load and scale the image once, not every frame
-def get_jensen_image():
-    original_image = pygame.image.load(JENSEN_IMAGE_PATH).convert_alpha()
-    scale = JENSEN_HEIGHT / original_image.get_height()
-    return pygame.transform.smoothscale_by(original_image, scale)
+@functools.cache  # scale each Jensen picture once, not every frame
+def get_jensen_image(expression, lighting):
+    image_path = JENSEN_IMAGE_PATH_TEMPLATE.format(expression=expression, lighting=lighting)
+    # scale_by without "smooth" keeps the pixel art crisp instead of blurry
+    return pygame.transform.scale_by(load_image(image_path), JENSEN_SCALE)
 
 
-def draw_jensen(screen):
-    jensen_image = get_jensen_image()
+def draw_jensen(screen, game_state):
+    lighting = LOCATIONS[game_state.current_location_index]["jensen_lighting"]
+    jensen_image = get_jensen_image(game_state.jensen_expression, lighting)
     screen.blit(jensen_image, jensen_image.get_rect(midbottom=(JENSEN_CENTER_X, SCREEN_HEIGHT)))
 
 
@@ -135,12 +140,15 @@ def get_press_animation_progress(game_state, action_key):
 
 
 def draw_action_buttons(screen, game_state):
-    """Draw one button per action available at the current location.
+    """Draw one button per action available at the current location, then a Travel button.
     Returns a list of (button_rectangle, action_key) so game.py can check clicks."""
     current_location = LOCATIONS[game_state.current_location_index]
+    button_labels_and_keys = [(ACTIONS[key]["button_text"], key) for key in current_location["available_actions"]]
+    next_location = LOCATIONS[(game_state.current_location_index + 1) % len(LOCATIONS)]
+    button_labels_and_keys.append((f"Travel to: {next_location['name']}", "travel"))
     action_buttons = []
 
-    for button_number, action_key in enumerate(current_location["available_actions"]):
+    for button_number, (button_label, action_key) in enumerate(button_labels_and_keys):
         button_top = BUTTONS_TOP + button_number * (BUTTON_HEIGHT + BUTTON_SPACING)
         button_rectangle = pygame.Rect(BUTTONS_LEFT, button_top, BUTTON_WIDTH, BUTTON_HEIGHT)
 
@@ -153,7 +161,7 @@ def draw_action_buttons(screen, game_state):
             drawn_rectangle = button_rectangle.inflate(-shrink_amount * 2, -shrink_amount)
             fill_color = BUTTON_PRESSED_COLOR
 
-        draw_button(screen, drawn_rectangle, ACTIONS[action_key]["button_text"], fill_color)
+        draw_button(screen, drawn_rectangle, button_label, fill_color)
 
         # Clicks are checked against the full-size rectangle, not the shrunken one.
         action_buttons.append((button_rectangle, action_key))
@@ -163,7 +171,7 @@ def draw_action_buttons(screen, game_state):
 
 def draw_everything(screen, game_state):
     draw_background(screen, game_state)
-    draw_jensen(screen)
+    draw_jensen(screen, game_state)
     draw_attraction_bar(screen, game_state)
     draw_race_label(screen, game_state)
     draw_dialogue_box(screen, game_state)
