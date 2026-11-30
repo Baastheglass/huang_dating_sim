@@ -12,6 +12,8 @@ from settings import (
     SCREEN_WIDTH,
     SCREEN_HEIGHT,
     UI_TEXT_COLOR,
+    GAME_FONT_PATH,
+    FONT_ANTIALIAS,
     MISSION_COMPLETE_COLOR,
     UI_THEME,
     UI_IMAGE_PATH_TEMPLATE,
@@ -88,7 +90,7 @@ def get_ui_icon(icon_name, scale=1):
 
 @functools.cache  # build each font size once, not every frame
 def get_font(font_size):
-    font = pygame.font.Font(None, font_size)
+    font = pygame.font.Font(GAME_FONT_PATH, font_size)
     font.align = pygame.FONT_CENTER  # center each row of wrapped text
     return font
 
@@ -120,7 +122,7 @@ def draw_attraction_meter(screen, game_state):
     heart_rectangle = heart.get_rect(midleft=(panel.left + 14, panel.centery))
     screen.blit(heart, heart_rectangle)
 
-    number = get_font(BUTTON_FONT_SIZE).render(f"{game_state.attraction}/{MAX_ATTRACTION}", True, UI_TEXT_COLOR)
+    number = get_font(BUTTON_FONT_SIZE).render(f"{game_state.attraction}/{MAX_ATTRACTION}", FONT_ANTIALIAS, UI_TEXT_COLOR)
     number_rectangle = number.get_rect(midleft=(heart_rectangle.right + 10, panel.centery))
     screen.blit(number, number_rectangle)
 
@@ -136,10 +138,9 @@ def draw_attraction_meter(screen, game_state):
 
 
 def draw_race_label(screen, game_state):
-    """Top-right: who you are right now, level with the attraction meter."""
-    current_race = RACES[game_state.current_race_index]
-    label = f"{current_race['character_name']}, {current_race['age']} ({current_race['name']})   Shift to change"
-    race_text = get_font(BUTTON_FONT_SIZE).render(label, True, UI_TEXT_COLOR)
+    """Top-right: your current race, level with the attraction meter."""
+    current_race_name = RACES[game_state.current_race_index]["name"]
+    race_text = get_font(BUTTON_FONT_SIZE).render(current_race_name, FONT_ANTIALIAS, UI_TEXT_COLOR)
 
     race_label_box = pygame.Rect(0, 0, race_text.get_width() + 2 * UI_CORNER_SIZE, TOP_BAR_HEIGHT)
     race_label_box.topright = (SCREEN_WIDTH - TOP_BAR_MARGIN, TOP_BAR_MARGIN)
@@ -155,7 +156,7 @@ def draw_dialogue_box(screen, game_state):
     # wraplength makes pygame split long lines onto several rows that fit inside the box
     text_width_limit = dialogue_box.width - 2 * DIALOGUE_TEXT_PADDING
     dialogue_text = get_font(DIALOGUE_FONT_SIZE).render(
-        game_state.jensen_line, True, DIALOGUE_TEXT_COLOR, None, text_width_limit
+        game_state.jensen_line, FONT_ANTIALIAS, DIALOGUE_TEXT_COLOR, None, text_width_limit
     )
     screen.blit(dialogue_text, dialogue_text.get_rect(center=dialogue_box.center))
 
@@ -173,7 +174,7 @@ def draw_button(screen, button_rectangle, text, is_pressed=False):
 
     # long labels wrap onto a second row inside the button
     text_width_limit = button_rectangle.width - 2 * UI_CORNER_SIZE
-    button_text = get_font(BUTTON_FONT_SIZE).render(text, True, BUTTON_TEXT_COLOR, None, text_width_limit)
+    button_text = get_font(BUTTON_FONT_SIZE).render(text, FONT_ANTIALIAS, BUTTON_TEXT_COLOR, None, text_width_limit)
     screen.blit(button_text, button_text.get_rect(center=button_rectangle.center))
 
 
@@ -226,8 +227,8 @@ def draw_game_over_banner(screen, game_state):
 
     result_text = "MISSION COMPLETE" if game_state.did_win else "MISSION FAILED"
     result_color = MISSION_COMPLETE_COLOR if game_state.did_win else MISSION_FAILED_COLOR
-    result = get_font(GAME_OVER_FONT_SIZE).render(result_text, True, result_color)
+    result = get_font(GAME_OVER_FONT_SIZE).render(result_text, FONT_ANTIALIAS, result_color)
     screen.blit(result, result.get_rect(center=(banner.centerx, banner.top + 60)))
 
-    hint = get_font(BUTTON_FONT_SIZE).render("Click to return to the main menu", True, UI_TEXT_COLOR)
+    hint = get_font(BUTTON_FONT_SIZE).render("Click to return to the main menu", FONT_ANTIALIAS, UI_TEXT_COLOR)
     screen.blit(hint, hint.get_rect(center=(banner.centerx, banner.top + 120)))

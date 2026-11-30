@@ -22,6 +22,11 @@ PREFERENCE_MULTIPLIER = {
 # Asking about the chip formula wins at or above this attraction, and loses below it.
 ATTRACTION_NEEDED_FOR_FORMULA = 80
 
+# Jensen's tone follows the attraction bar (race only decides whether the bar goes up or down):
+#   below 30 -> insults ("dislikes" lines), 30 to 59 -> neutral lines, 60 and up -> warm ("loves" lines)
+NEUTRAL_REPLIES_FROM_ATTRACTION = 30
+WARM_REPLIES_FROM_ATTRACTION = 60
+
 # Colors (R, G, B)
 BLACK = (0, 0, 0)
 WHITE = (255, 255, 255)
@@ -30,6 +35,10 @@ UI_TEXT_COLOR = (32, 58, 74)  # the cream kit's own dark border color
 TITLE_COLOR = (64, 120, 0)  # a darker NVIDIA green, readable on cream
 MISSION_COMPLETE_COLOR = TITLE_COLOR
 MISSION_FAILED_COLOR = (170, 40, 40)
+
+# Font: one 8-bit pixel font for all text (VT323, SIL Open Font License: see assets/fonts/VT323-OFL.txt)
+GAME_FONT_PATH = "assets/fonts/VT323-Regular.ttf"
+FONT_ANTIALIAS = False  # pixel fonts look crisp without smoothing
 
 # UI kit: every box and button is a picture from assets/ui/720p/<theme>/
 UI_THEME = "cream"  # only the parts the game uses are kept on disk
@@ -43,10 +52,10 @@ ATTRACTION_PANEL_WIDTH = 440
 
 # Action buttons (stacked on the right side of the screen)
 BUTTON_WIDTH = 560  # wide enough for the longest action text on two rows
-BUTTON_HEIGHT = 50
-BUTTON_SPACING = 5  # 8 buttons (6 actions + formula + travel) must fit above the dialogue box
+BUTTON_HEIGHT = 53  # tall enough for two rows of the pixel font
+BUTTON_SPACING = 4  # 8 buttons (6 actions + formula + travel) must fit above the dialogue box
 BUTTONS_LEFT = SCREEN_WIDTH - BUTTON_WIDTH - TOP_BAR_MARGIN
-BUTTONS_TOP = 84
+BUTTONS_TOP = 76
 BUTTON_FONT_SIZE = 22
 BUTTON_TEXT_COLOR = UI_TEXT_COLOR
 BUTTON_PRESS_ANIMATION_MILLISECONDS = 200  # how long a clicked button shows its "pressed" picture
@@ -54,12 +63,12 @@ BUTTON_PRESS_ANIMATION_MILLISECONDS = 200  # how long a clicked button shows its
 # Dialogue box (bottom of the screen; drawn at the dialogue_wide picture's real size, 1216x168)
 DIALOGUE_BOX_BOTTOM_MARGIN = 16
 DIALOGUE_TEXT_PADDING = 48  # gap between wrapped dialogue text and the box edge
-DIALOGUE_FONT_SIZE = 30
+DIALOGUE_FONT_SIZE = 34
 DIALOGUE_TEXT_COLOR = UI_TEXT_COLOR
 
 # Game over banner (takes the place of the action buttons)
 GAME_OVER_BANNER_HEIGHT = 170
-GAME_OVER_FONT_SIZE = 56
+GAME_OVER_FONT_SIZE = 64
 
 # Jensen (stands bottom-aligned, left of the action buttons)
 # {expression} comes from dialogue.py, {lighting} from locations.py.
@@ -80,7 +89,7 @@ CLICK_SOUND_PATH = "assets/sounds/click_button.wav"  # every button click, in th
 SOUND_EFFECTS_VOLUME = 0.8  # 0.0 (silent) to 1.0 (full)
 
 # Studio splash screen
-STUDIO_NAME = "Turtle Games"
+STUDIO_NAME = "Reptilian Studios"
 STUDIO_NAME_FONT_SIZE = 90
 # turtle.webp with its fake checkerboard background, watermarks and shadow removed
 STUDIO_LOGO_PATH = "assets/turtle_logo.png"
@@ -92,6 +101,7 @@ GAME_TITLE = "SHIFT"
 GAME_SUBTITLE = "A Jensen Huang Dating Sim"
 TITLE_FONT_SIZE = 120
 SUBTITLE_FONT_SIZE = 40
+MENU_NOTE_FONT_SIZE = 34
 MENU_BUTTON_WIDTH = 320
 MENU_BUTTON_HEIGHT = 60
 MENU_BUTTON_SPACING = 20

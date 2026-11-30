@@ -8,6 +8,8 @@ from settings import (
     PREFERENCE_MULTIPLIER,
     SHIFT_PENALTY,
     ATTRACTION_NEEDED_FOR_FORMULA,
+    NEUTRAL_REPLIES_FROM_ATTRACTION,
+    WARM_REPLIES_FROM_ATTRACTION,
 )
 from dialogue import (
     OPENING_LINE,
@@ -61,14 +63,23 @@ class GameState:
             self.ask_for_chip_formula()
             return
 
+        # How he feels about your race decides whether attraction goes up or down...
         current_race_name = RACES[self.current_race_index]["name"]
-        reaction_level = self.jensen_preference_for_race[current_race_name]
-
-        attraction_change = ACTIONS[action_key]["base_charm"] * PREFERENCE_MULTIPLIER[reaction_level]
+        feeling_about_race = self.jensen_preference_for_race[current_race_name]
+        attraction_change = ACTIONS[action_key]["base_charm"] * PREFERENCE_MULTIPLIER[feeling_about_race]
         new_attraction = round(self.attraction + attraction_change)
         self.attraction = max(0, min(MAX_ATTRACTION, new_attraction))
 
-        self.jensen_says(REACTION_LINES[action_key][reaction_level])
+        # ...and the new attraction decides how nicely he answers.
+        self.jensen_says(REACTION_LINES[action_key][self.reply_tone()])
+
+    def reply_tone(self):
+        """Which column of REACTION_LINES to use, based on the attraction bar (not on race)."""
+        if self.attraction >= WARM_REPLIES_FROM_ATTRACTION:
+            return "loves"
+        if self.attraction >= NEUTRAL_REPLIES_FROM_ATTRACTION:
+            return "neutral"
+        return "dislikes"
 
     def travel_to_next_location(self):
         self.current_location_index = (self.current_location_index + 1) % len(LOCATIONS)

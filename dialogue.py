@@ -9,8 +9,8 @@ OPENING_LINE = {"line": "Hey there! Wanna go throw fistfuls of yogurt at pigeons
 # Shown when you travel. {location_name} is filled in with where you're going.
 TRAVEL_LINE = {"line": "*You and Jensen head over to {location_name}*", "expression": "neutral"}
 
-# REACTION_LINES[action_key][reaction_level]
-# reaction_level is one of: "loves", "neutral", "dislikes"
+# REACTION_LINES[action_key][reply_tone]
+# reply_tone is one of: "loves", "neutral", "dislikes", picked from the attraction bar (see GameState.reply_tone)
 REACTION_LINES = {
     # Base level
     "ask_keynote_strategy": {

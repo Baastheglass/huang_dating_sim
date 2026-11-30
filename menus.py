@@ -29,6 +29,8 @@ from settings import (
     GAME_SUBTITLE,
     TITLE_FONT_SIZE,
     SUBTITLE_FONT_SIZE,
+    MENU_NOTE_FONT_SIZE,
+    FONT_ANTIALIAS,
     MENU_BUTTON_WIDTH,
     MENU_BUTTON_HEIGHT,
     MENU_BUTTON_SPACING,
@@ -59,7 +61,7 @@ def draw_studio_splash(screen, milliseconds_since_start):
     logo.set_alpha(opacity)
     screen.blit(logo, logo.get_rect(midbottom=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 40)))
 
-    studio_text = get_font(STUDIO_NAME_FONT_SIZE).render(STUDIO_NAME, True, WHITE)
+    studio_text = get_font(STUDIO_NAME_FONT_SIZE).render(STUDIO_NAME, FONT_ANTIALIAS, WHITE)
     studio_text.set_alpha(opacity)
     screen.blit(studio_text, studio_text.get_rect(midtop=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 70)))
 
@@ -77,9 +79,9 @@ def draw_menu_buttons(screen, button_labels_and_keys):
 
 
 def draw_title(screen, title, subtitle):
-    title_text = get_font(TITLE_FONT_SIZE).render(title, True, TITLE_COLOR)
+    title_text = get_font(TITLE_FONT_SIZE).render(title, FONT_ANTIALIAS, TITLE_COLOR)
     screen.blit(title_text, title_text.get_rect(center=(SCREEN_WIDTH // 2, 160)))
-    subtitle_text = get_font(SUBTITLE_FONT_SIZE).render(subtitle, True, UI_TEXT_COLOR)
+    subtitle_text = get_font(SUBTITLE_FONT_SIZE).render(subtitle, FONT_ANTIALIAS, UI_TEXT_COLOR)
     screen.blit(subtitle_text, subtitle_text.get_rect(center=(SCREEN_WIDTH // 2, 240)))
 
 
@@ -88,7 +90,7 @@ def draw_jensen_with_note(screen):
     jensen_image = get_jensen_image(MENU_JENSEN_EXPRESSION, "day")
     screen.blit(jensen_image, jensen_image.get_rect(midbottom=(MENU_JENSEN_CENTER_X, SCREEN_HEIGHT)))
 
-    note = get_font(SUBTITLE_FONT_SIZE).render(MENU_JENSEN_NOTE, True, UI_TEXT_COLOR)
+    note = get_font(MENU_NOTE_FONT_SIZE).render(MENU_JENSEN_NOTE, FONT_ANTIALIAS, UI_TEXT_COLOR)
     pointer = get_ui_icon("back", MENU_POINTER_ICON_SCALE)  # the "back" icon is an arrow pointing left, at Jensen
 
     # One tooltip box holding [arrow] [note], so the arrow sits on the box and stays visible
