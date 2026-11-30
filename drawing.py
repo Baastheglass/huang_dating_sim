@@ -171,7 +171,9 @@ def draw_button(screen, button_rectangle, text, is_pressed=False):
         button_state = "idle"
     draw_ui_panel(screen, f"button_{button_state}", button_rectangle)
 
-    button_text = get_font(BUTTON_FONT_SIZE).render(text, True, BUTTON_TEXT_COLOR)
+    # long labels wrap onto a second row inside the button
+    text_width_limit = button_rectangle.width - 2 * UI_CORNER_SIZE
+    button_text = get_font(BUTTON_FONT_SIZE).render(text, True, BUTTON_TEXT_COLOR, None, text_width_limit)
     screen.blit(button_text, button_text.get_rect(center=button_rectangle.center))
 
 
@@ -184,10 +186,14 @@ def is_button_being_pressed(game_state, action_key):
 
 
 def draw_action_buttons(screen, game_state):
-    """Draw one button per action available at the current location, then a Travel button.
+    """Draw one button per unlocked action at the current location, then a Travel button.
     Returns a list of (button_rectangle, action_key) so game.py can check clicks."""
     current_location = LOCATIONS[game_state.current_location_index]
-    button_labels_and_keys = [(ACTIONS[key]["button_text"], key) for key in current_location["available_actions"]]
+    unlocked_action_keys = [
+        key for key in current_location["available_actions"]
+        if game_state.attraction >= ACTIONS[key]["unlocks_at"]  # higher tiers appear as attraction rises
+    ]
+    button_labels_and_keys = [(ACTIONS[key]["button_text"], key) for key in unlocked_action_keys]
     next_location = LOCATIONS[(game_state.current_location_index + 1) % len(LOCATIONS)]
     button_labels_and_keys.append((f"Travel to: {next_location['name']}", "travel"))
     action_buttons = []

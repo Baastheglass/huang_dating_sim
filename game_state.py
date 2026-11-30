@@ -9,7 +9,15 @@ from settings import (
     SHIFT_PENALTY,
     ATTRACTION_NEEDED_FOR_FORMULA,
 )
-from dialogue import OPENING_LINE, TRAVEL_LINE, REACTION_LINES, SHIFT_LINES, WIN_LINES, LOSE_LINES
+from dialogue import (
+    OPENING_LINE,
+    TRAVEL_LINE,
+    REACTION_LINES,
+    SHIFT_LINES,
+    WIN_LINES,
+    LOSE_LINES_IN_HIS_OFFICE,
+    LOSE_LINES_ANYWHERE_ELSE,
+)
 from races import RACES
 from locations import LOCATIONS
 from actions import ACTIONS
@@ -45,7 +53,8 @@ class GameState:
     def shift_race(self):
         self.current_race_index = (self.current_race_index + 1) % len(RACES)
         self.attraction = max(0, self.attraction - SHIFT_PENALTY)
-        self.jensen_says(random.choice(SHIFT_LINES))
+        new_race_name = RACES[self.current_race_index]["name"]
+        self.jensen_says(SHIFT_LINES[new_race_name])
 
     def perform_action(self, action_key):
         if action_key == "ask_formula":
@@ -73,8 +82,10 @@ class GameState:
         self.did_win = self.attraction >= ATTRACTION_NEEDED_FOR_FORMULA
         if self.did_win:
             self.jensen_says(random.choice(WIN_LINES))
+        elif LOCATIONS[self.current_location_index]["is_his_office"]:
+            self.jensen_says(random.choice(LOSE_LINES_IN_HIS_OFFICE))
         else:
-            self.jensen_says(random.choice(LOSE_LINES))
+            self.jensen_says(random.choice(LOSE_LINES_ANYWHERE_ELSE))
 
     def jensen_says(self, spoken):
         """spoken is one entry from dialogue.py: {"line": ..., "expression": ...}"""

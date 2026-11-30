@@ -41,12 +41,12 @@ TOP_BAR_HEIGHT = 48  # the nameplate picture's real height
 ATTRACTION_PANEL_WIDTH = 440
 
 # Action buttons (stacked on the right side of the screen)
-BUTTON_WIDTH = 460
-BUTTON_HEIGHT = 56
-BUTTON_SPACING = 8
+BUTTON_WIDTH = 560  # wide enough for the longest action text on two rows
+BUTTON_HEIGHT = 50
+BUTTON_SPACING = 5  # 8 buttons (6 actions + formula + travel) must fit above the dialogue box
 BUTTONS_LEFT = SCREEN_WIDTH - BUTTON_WIDTH - TOP_BAR_MARGIN
 BUTTONS_TOP = 84
-BUTTON_FONT_SIZE = 24
+BUTTON_FONT_SIZE = 22
 BUTTON_TEXT_COLOR = UI_TEXT_COLOR
 BUTTON_PRESS_ANIMATION_MILLISECONDS = 200  # how long a clicked button shows its "pressed" picture
 
