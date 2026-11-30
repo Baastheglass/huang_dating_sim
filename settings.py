@@ -6,6 +6,7 @@ SCREEN_WIDTH = 1280
 SCREEN_HEIGHT = 720
 FRAMES_PER_SECOND = 60
 WINDOW_TITLE = "Shift: A Jensen Huang Dating Sim"
+WINDOW_ICON_PATH = "assets/icon.png"  # pixel-art microchip heart, 256x256
 
 STARTING_ATTRACTION = 30
 MAX_ATTRACTION = 100

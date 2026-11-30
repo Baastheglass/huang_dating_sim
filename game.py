@@ -13,6 +13,7 @@ from settings import (
     SCREEN_HEIGHT,
     FRAMES_PER_SECOND,
     WINDOW_TITLE,
+    WINDOW_ICON_PATH,
     BACKGROUND_MUSIC_PATHS,
     BACKGROUND_MUSIC_VOLUME,
     STUDIO_SPLASH_MILLISECONDS,
@@ -59,6 +60,7 @@ def start_background_music():
 
 def run_game():
     pygame.init()
+    pygame.display.set_icon(pygame.image.load(WINDOW_ICON_PATH))  # set before the window opens so it's used from the start
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     pygame.display.set_caption(WINDOW_TITLE)
     clock = pygame.time.Clock()
