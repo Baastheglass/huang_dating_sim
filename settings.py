@@ -75,9 +75,16 @@ BACKGROUND_MUSIC_PATHS = [
 ]
 BACKGROUND_MUSIC_VOLUME = 0.5  # 0.0 (silent) to 1.0 (full)
 
+# Sound effects
+CLICK_SOUND_PATH = "assets/sounds/click_button.wav"  # every button click, in the menus and in the game
+SOUND_EFFECTS_VOLUME = 0.8  # 0.0 (silent) to 1.0 (full)
+
 # Studio splash screen
 STUDIO_NAME = "Turtle Games"
 STUDIO_NAME_FONT_SIZE = 90
+# turtle.webp with its fake checkerboard background, watermarks and shadow removed
+STUDIO_LOGO_PATH = "assets/turtle_logo.png"
+STUDIO_LOGO_HEIGHT = 220
 STUDIO_SPLASH_MILLISECONDS = 3000
 
 # Main menu and settings screen

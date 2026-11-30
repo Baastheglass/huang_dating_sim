@@ -6,9 +6,13 @@
 #                          |  v
 #                       "settings"
 
+import functools
+
 import pygame
 
 from settings import (
+    CLICK_SOUND_PATH,
+    SOUND_EFFECTS_VOLUME,
     SCREEN_WIDTH,
     SCREEN_HEIGHT,
     FRAMES_PER_SECOND,
@@ -37,12 +41,31 @@ def handle_key_press(key, game_state):
 
 
 def handle_action_click(action_key, game_state):
+    play_sound(CLICK_SOUND_PATH)
     game_state.last_pressed_action_key = action_key
     game_state.last_button_press_time = pygame.time.get_ticks()
     if action_key == "travel":
         game_state.travel_to_next_location()
     else:
         game_state.perform_action(action_key)
+
+
+@functools.cache  # load each sound from disk once
+def load_sound(sound_path):
+    """Returns None if the sound can't be loaded (bad file, no sound device), so the game still runs silently."""
+    try:
+        sound = pygame.mixer.Sound(sound_path)
+        sound.set_volume(SOUND_EFFECTS_VOLUME)
+        return sound
+    except pygame.error as sound_error:
+        print(f"Could not load {sound_path}: {sound_error}")
+        return None
+
+
+def play_sound(sound_path):
+    sound = load_sound(sound_path)
+    if sound is not None:
+        sound.play()
 
 
 def start_background_music():
@@ -100,6 +123,8 @@ def run_game():
 
             elif event.type == pygame.MOUSEBUTTONDOWN:  # main menu or settings
                 button_key = find_clicked_button(event.pos, clickable_buttons)
+                if button_key is not None:
+                    play_sound(CLICK_SOUND_PATH)
                 if button_key == "play_game":
                     game_state = GameState()
                     current_screen = "playing"

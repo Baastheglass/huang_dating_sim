@@ -1,5 +1,7 @@
 # The screens before the game starts: studio splash, main menu and settings.
 
+import functools
+
 import pygame
 
 from drawing import draw_button, draw_ui_panel, get_font, get_jensen_image, get_ui_icon, load_image, load_ui_image
@@ -19,6 +21,8 @@ from settings import (
     BLACK,
     WHITE,
     STUDIO_NAME,
+    STUDIO_LOGO_PATH,
+    STUDIO_LOGO_HEIGHT,
     STUDIO_SPLASH_MILLISECONDS,
     STUDIO_NAME_FONT_SIZE,
     GAME_TITLE,
@@ -32,8 +36,14 @@ from settings import (
 )
 
 
+@functools.cache  # scale the logo once, not every frame
+def get_studio_logo():
+    logo = load_image(STUDIO_LOGO_PATH)
+    return pygame.transform.smoothscale_by(logo, STUDIO_LOGO_HEIGHT / logo.get_height())
+
+
 def draw_studio_splash(screen, milliseconds_since_start):
-    """Black screen where the studio name fades in, holds, then fades out."""
+    """Black screen where the turtle logo and studio name fade in, hold, then fade out."""
     screen.fill(BLACK)
 
     progress = milliseconds_since_start / STUDIO_SPLASH_MILLISECONDS  # 0.0 to 1.0
@@ -43,10 +53,15 @@ def draw_studio_splash(screen, milliseconds_since_start):
         brightness = 1.0  # hold
     else:
         brightness = max(0.0, (1.0 - progress) / 0.3)  # fade out
+    opacity = round(255 * brightness)
+
+    logo = get_studio_logo()
+    logo.set_alpha(opacity)
+    screen.blit(logo, logo.get_rect(midbottom=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 40)))
 
     studio_text = get_font(STUDIO_NAME_FONT_SIZE).render(STUDIO_NAME, True, WHITE)
-    studio_text.set_alpha(round(255 * brightness))
-    screen.blit(studio_text, studio_text.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)))
+    studio_text.set_alpha(opacity)
+    screen.blit(studio_text, studio_text.get_rect(midtop=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 70)))
 
 
 def draw_menu_buttons(screen, button_labels_and_keys):
