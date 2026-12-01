@@ -26,9 +26,8 @@ from settings import (
     STUDIO_SPLASH_MILLISECONDS,
     STUDIO_NAME_FONT_SIZE,
     GAME_TITLE,
-    GAME_SUBTITLE,
     TITLE_FONT_SIZE,
-    SUBTITLE_FONT_SIZE,
+    GAME_TITLE_FONT_SIZE,
     MENU_NOTE_FONT_SIZE,
     FONT_ANTIALIAS,
     MENU_BUTTON_WIDTH,
@@ -78,11 +77,13 @@ def draw_menu_buttons(screen, button_labels_and_keys):
     return menu_buttons
 
 
-def draw_title(screen, title, subtitle):
-    title_text = get_font(TITLE_FONT_SIZE).render(title, FONT_ANTIALIAS, TITLE_COLOR)
-    screen.blit(title_text, title_text.get_rect(center=(SCREEN_WIDTH // 2, 160)))
-    subtitle_text = get_font(SUBTITLE_FONT_SIZE).render(subtitle, FONT_ANTIALIAS, UI_TEXT_COLOR)
-    screen.blit(subtitle_text, subtitle_text.get_rect(center=(SCREEN_WIDTH // 2, 240)))
+def draw_title(screen, title, font_size):
+    """Green title centered in the panel above the buttons; long titles wrap onto several rows."""
+    text_width_limit = MENU_PANEL_RECTANGLE.width - 2 * UI_CORNER_SIZE
+    title_text = get_font(font_size).render(title, FONT_ANTIALIAS, TITLE_COLOR, None, text_width_limit)
+    title_area_top = MENU_PANEL_RECTANGLE.top + UI_CORNER_SIZE
+    title_area_bottom = MENU_BUTTONS_TOP - 20
+    screen.blit(title_text, title_text.get_rect(center=(SCREEN_WIDTH // 2, (title_area_top + title_area_bottom) // 2)))
 
 
 def draw_jensen_with_note(screen):
@@ -108,7 +109,7 @@ def draw_main_menu(screen):
     screen.blit(load_image(MENU_BACKGROUND_PATH), (0, 0))
     draw_jensen_with_note(screen)
     draw_ui_panel(screen, "menu_panel", MENU_PANEL_RECTANGLE)
-    draw_title(screen, GAME_TITLE, GAME_SUBTITLE)
+    draw_title(screen, GAME_TITLE, GAME_TITLE_FONT_SIZE)
     return draw_menu_buttons(screen, [
         ("Play Game", "play_game"),
         ("Settings", "open_settings"),
@@ -119,7 +120,7 @@ def draw_main_menu(screen):
 def draw_settings_menu(screen, is_music_on):
     screen.blit(load_image(MENU_BACKGROUND_PATH), (0, 0))
     draw_ui_panel(screen, "menu_panel", MENU_PANEL_RECTANGLE)
-    draw_title(screen, "Settings", "")
+    draw_title(screen, "Settings", TITLE_FONT_SIZE)
     music_label = "Music: On" if is_music_on else "Music: Off"
     return draw_menu_buttons(screen, [
         (music_label, "toggle_music"),

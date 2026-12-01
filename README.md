@@ -1,4 +1,4 @@
-# Shift: A Jensen Huang Dating Sim
+# The time I got reincarnated and had to steal a secret GPU chip formula from Jensen Huang
 
 You're a spy trying to charm Jensen Huang into handing over his next chip formula. Press **Shift** to change your race until you find the one he likes, but every shift lowers his attraction a little.
 

@@ -5,7 +5,8 @@ import pygame
 SCREEN_WIDTH = 1280
 SCREEN_HEIGHT = 720
 FRAMES_PER_SECOND = 60
-WINDOW_TITLE = "Shift: A Jensen Huang Dating Sim"
+GAME_TITLE = "The time I got reincarnated and had to steal a secret GPU chip formula from Jensen Huang"
+WINDOW_TITLE = GAME_TITLE
 WINDOW_ICON_PATH = "assets/icon.png"  # pixel-art microchip heart, 256x256
 
 STARTING_ATTRACTION = 30
@@ -97,10 +98,8 @@ STUDIO_LOGO_HEIGHT = 220
 STUDIO_SPLASH_MILLISECONDS = 3000
 
 # Main menu and settings screen
-GAME_TITLE = "SHIFT"
-GAME_SUBTITLE = "A Jensen Huang Dating Sim"
-TITLE_FONT_SIZE = 120
-SUBTITLE_FONT_SIZE = 40
+GAME_TITLE_FONT_SIZE = 40  # the long game name wraps onto 4 rows in the menu panel
+TITLE_FONT_SIZE = 120  # the Settings screen heading
 MENU_NOTE_FONT_SIZE = 34
 MENU_BUTTON_WIDTH = 320
 MENU_BUTTON_HEIGHT = 60
