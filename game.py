@@ -7,6 +7,8 @@
 #                       "settings"
 
 import functools
+import os
+import sys
 
 import pygame
 
@@ -163,4 +165,7 @@ def run_game():
 
 
 if __name__ == "__main__":
+    # Asset paths like "assets/icon.png" are relative, so start from the folder that holds assets/:
+    # the project folder for "python game.py", or the unpack folder (sys._MEIPASS) for a PyInstaller .exe.
+    os.chdir(getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__))))
     run_game()
